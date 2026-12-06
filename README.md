@@ -37,5 +37,8 @@ The data shows that despite the broader market being in negative territory (most
 
 The data refreshes automatically via GitHub Actions (`.github/workflows/update-crypto.yml`), which runs `fetch_crypto.py` every hour and commits the updated CSV back to the repo. The `last_updated_utc` column in the CSV confirms data freshness at a glance.
 
+## Data Pipeline
+Python (CoinGecko API) → GitHub CSV → Google Sheets (`IMPORTDATA`) → Looker Studio dashboard. Refreshes hourly without manual intervention.
+
 ## Limitations
 Tableau Public cannot read a live URL, so Looker Studio was chosen for the auto-refreshing capability. The refresh rate is limited by Google Sheets (~hourly), not real-time.
